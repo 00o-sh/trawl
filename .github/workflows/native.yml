@@ -87,7 +87,7 @@ jobs:
         runner: ${{ fromJSON(inputs.windows_only && '["windows-2025"]' || needs.changes.outputs.native_matrix) }}
     runs-on: ${{ matrix.runner }}
     # Leave room for DMG packaging after a cold Intel build.
-    timeout-minutes: ${{ matrix.runner == 'macos-15-intel' && 55 || 40 }}
+    timeout-minutes: ${{ matrix.runner == 'macos-26-intel' && 55 || 40 }}
     env:
       CARGO_BUILD_JOBS: "2"
       GOMAXPROCS: "2"
