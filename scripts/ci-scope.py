@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 
-TARGETS = ["windows-2025", "ubuntu-24.04", "ubuntu-24.04-arm", "macos-15", "macos-15-intel"]
+TARGETS = ["windows-2025", "ubuntu-24.04", "ubuntu-24.04-arm", "macos-26", "macos-26-intel"]
 SCOPES = ("full", "core", "desktop", "web", "docs", "runtime", "desktop_native")
 GLOBAL = {
     "package.json",
