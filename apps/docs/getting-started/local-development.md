@@ -12,7 +12,7 @@ TRAWL is a Bun workspace monorepo. You can run each service locally with hot-rel
 | Tool    | Version | Install                                              |
 | ------- | ------- | ---------------------------------------------------- |
 | Bun     | 1.5.0   | `curl -fsSL https://bun.sh/install \| bash`          |
-| Node.js | 26.14.0 | [nodejs.org](https://nodejs.org/) (web/docs tooling) |
+| Node.js | 26.15.1 | [nodejs.org](https://nodejs.org/) (web/docs tooling) |
 | Redis   | 8.8+    | Docker (see below)                                   |
 
 ## 1. Install dependencies
@@ -39,7 +39,7 @@ These commands install and select the same browser release used by Docker. The e
 ## 3. Start Redis
 
 ```bash
-docker run -d --name trawl-redis -p 6379:6379 redis:8.12.0-alpine
+docker run -d --name trawl-redis -p 6379:6379 redis:8.12.2-alpine
 ```
 
 Or use any Redis-protocol-compatible server you already have.

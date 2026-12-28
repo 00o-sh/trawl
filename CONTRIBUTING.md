@@ -20,7 +20,7 @@ For security issues, **do not open a public issue** - see [SECURITY.md](SECURITY
 Requirements depend on the workspace:
 
 - **API and shared packages:** Bun 1.5.0 is the runtime and package manager.
-- **Web and docs:** Node.js 26.14.0 runs the Nuxt and VitePress build tools; Bun installs dependencies.
+- **Web and docs:** Node.js 26.15.1 runs the Nuxt and VitePress build tools; Bun installs dependencies.
 - **Integration tests:** Docker provides Redis and the Linux browser environment.
 - **Native preview:** Rust and Go build the standalone runtime; Tauri additionally needs the platform's WebView development libraries. See [native development](packages/runtime/README.md) and [desktop setup](apps/desktop/README.md).
 
@@ -56,18 +56,20 @@ Scoped root overrides keep VitePress 1.6.4 on patched Vite 6, Archiver 8 on
 Readdir Glob 4, and Node Pre Gyp 2.0.3 on Tar 8. The Node Pre Gyp patch migrates
 its archive calls to Tar 8's async API and preserves local file URL handling.
 These are build tools and require the documented Node 26/Bun 1.5.0 toolchain;
-the published SDK/CLI runtime requirements are unchanged. Remove the scoped
-rules and patch when upstream declares compatible fixed dependencies.
+the published SDK/CLI runtime requirements are unchanged. A fourth rule moves
+linkedom's HTMLParser2 10.1.0 to patched Domutils 4, which it loads only for its
+unused feed helper. Remove the scoped rules and patch when upstream declares
+compatible fixed dependencies.
 
 Docker builds the native PoW solver with Rust 1.100.1 and checks its protocol vectors
-and runtime ABI. It builds the offline WAF worker with Go 1.27.4. Rod requires `got/lib/lcs`,
+and runtime ABI. It builds the offline WAF worker with Go 1.27.5. Rod requires `got/lib/lcs`,
 removed in `got` 0.43.0, and the constructor API removed in `fetchup` 0.4.0; keep
 `got` at 0.42.4 and `fetchup` at 0.3.0. The module retains Go 1.26 as its minimum
 language version.
 
 Native dependency maintenance also covers the four Cargo lockfiles and Android's
 Gradle dependencies. Tauri API/CLI and Rust runtime use the 2.13 line; its
-Linux integration uses GTK 0.19. Keep these bindings aligned when upgrading. The current native toolchain is Rust 1.100.0. Reqwest 0.13
+Linux integration uses GTK 0.19. Keep these bindings aligned when upgrading. The current native toolchain is Rust 1.100.1. Reqwest 0.13
 keeps the bundled Mozilla root certificates through an explicit client builder;
 it does not switch API, update or DNS requests to platform certificate trust.
 JNI 0.22 callbacks borrow their environment explicitly and retain global Java

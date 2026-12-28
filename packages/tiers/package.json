@@ -8,18 +8,18 @@
     "typecheck": "bun check --no-script --threads 2"
   },
   "dependencies": {
-    "@noble/hashes": "^2.4.0",
+    "@noble/hashes": "^2.5.1",
     "@trawl/browser": "workspace:*",
     "@trawl/types": "workspace:*",
     "hash-wasm": "^4.13.0",
     "linkedom": "^0.18.15",
-    "node-wreq": "3.2.2",
+    "node-wreq": "4.0.0",
     "pngjs": "^7.0.0"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
     "@types/pngjs": "^6.0.5",
-    "typescript": "^7.0.2",
-    "patchright": "^1.64.3"
+    "typescript": "^7.1.2",
+    "patchright": "^1.66.1"
   }
 }
