@@ -7,11 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Return only cookies applicable to the final page URL from Tier 2, keeping other sites' cookies out of native and FlareSolverr-compatible responses (#374).
+- Mark successful MCP tool outputs as untrusted external content and document client-side handling. Page content remains unchanged; the marker does not detect or block prompt injection (#370).
+
 ### Fixed
 
 - Return browser errors promptly when a page closes during navigation instead of waiting for the request deadline (#343).
 - Solve hCaptcha canvas puzzles whose sprites keep fading in and out instead of replacing every screen as "puzzle did not render". A puzzle counts as rendered when only a small part of it still moves, or when it has stayed visible for two seconds without settling, and that motion no longer reads as a new image after submitting. The vision model now gets three frames of such a puzzle, a second apart, because the item it needs can be faded out in any single one, and the prompt describes these sticker puzzles so the model recognises items such as whistles. Readiness timeouts report visible, blank and unavailable sample counts (#338).
 - Keep session hover points inside clipped visible regions, reject unavailable frame geometry, and clear stale pointer state when a click moves its target (#331).
+- Keep pages with a site-wide reCAPTCHA script on Tier 1 when meaningful content is present in the existing inspection preview. Handle omitted document tags and exclude explicitly hidden text; script-only shells remain detected (#366).
 
 ### Added
 
@@ -25,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Document Valkey and KiviDB as Redis-compatible session cache backends (#363).
 - Upgrade the development, CI and Docker runtime to Bun 1.5.0. Use its formatter outside Vue, JavaScript/TypeScript linter and workspace type checker. Retain Nuxt component typechecks, Biome Vue formatting and Biome lint coverage for Vue, HTML, CSS and JSON.
 
 - `/scrape` and `/sessions/:id/scrape` no longer return `body` when `html` already carries the page. Text responses had shipped every source byte a second time as a JSON object keyed by byte index, which made a 677 KB HTML page a 1.6 MB response and a 4 MB PDF a 55 MB response. Binary responses keep the byte array. The new `responseBody` request option restores it (`"raw"`) or returns a base64 string with `bodyEncoding: "base64"` (`"base64"`).
